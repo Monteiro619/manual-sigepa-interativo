@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guia pessoal e não oficial para uso do SIGEPA, reorganizado por tarefa.">
+  <meta name="author" content="Gabriel Monteiro Ramos">
+  <meta name="theme-color" content="#123849">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIGEPA na prática — manual interativo">
+  <meta property="og:description" content="Consulta rápida, por tarefa, para os principais procedimentos do SIGEPA.">
+  <title>SIGEPA na prática — guia pessoal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="SIGEPA na prática — início">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong>SIGEPA na prática</strong><small>guia pessoal</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="search-trigger" type="button" data-open-search aria-label="Abrir pesquisa">
+        <span aria-hidden="true">⌕</span><span>Pesquisar</span><kbd>/</kbd>
+      </button>
+      <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Navegação do guia">
+    <p class="eyebrow">Jornadas</p>
+    <nav>
+      <a href="#inicio" class="active" aria-current="location"><span>00</span>Comece aqui</a>
+      <a href="#acesso"><span>01</span>Acessar o SIGEPA</a>
+      <a href="#creditos"><span>02</span>Preparar créditos</a>
+      <a href="#passageiros"><span>03</span>Credenciar passageiro</a>
+      <a href="#interface"><span>04</span>Entender a tela</a>
+      <a href="#reservar"><span>05</span>Criar reserva</a>
+      <a href="#emitir"><span>06</span>Emitir</a>
+      <a href="#remarcar"><span>07</span>Alterar voo</a>
+      <a href="#cancelar"><span>08</span>Cancelar com segurança</a>
+      <a href="#reembolso"><span>09</span>Solicitar reembolso</a>
+      <a href="#referencia"><span>10</span>Galeria de telas</a>
+      <a href="#contato"><span>11</span>Contato</a>
+    </nav>
+    <div class="sidebar-note">
+      <strong>Material não oficial</strong>
+      <p>Organização pessoal para consulta rápida. Confirme regras e prazos vigentes.</p>
+    </div>
+  </aside>
+  <button class="menu-scrim" type="button" aria-label="Fechar menu" data-menu-scrim></button>
+
+  <div class="manual-toolbar" aria-label="Ferramentas do manual">
+    <div class="manual-controls">
+      <button type="button" data-text-smaller aria-label="Diminuir tamanho do texto">A−</button>
+      <button type="button" data-text-larger aria-label="Aumentar tamanho do texto">A+</button>
+      <button type="button" data-reading-mode aria-pressed="false">Modo leitura</button>
+      <button type="button" data-print>Imprimir</button>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero section searchable" data-title="Comece aqui apresentação visão geral">
+      <div class="hero-copy">
+        <p class="eyebrow">Guia pessoal · não oficial</p>
+        <h1>Manual interativo<br><em>do SIGEPA</em></h1>
+        <p class="lede">Escolha o que precisa fazer e siga sempre a mesma sequência: entenda o objetivo, confira os pré-requisitos, execute os passos e valide o resultado.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#mapa">Escolher uma tarefa</a>
+          <a class="button secondary" href="https://sigepa.camara.leg.br" target="_blank" rel="noreferrer">Abrir o SIGEPA</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Resumo do guia">
+        <span class="panel-label">Fluxo básico de trabalho</span>
+        <ol class="quick-check">
+          <li><span>1</span><div><strong>Confira seu acesso</strong><small>Parlamentar ou gestor credenciado</small></div></li>
+          <li><span>2</span><div><strong>Verifique o saldo</strong><small>Crédito disponível no SIGEPA</small></div></li>
+          <li><span>3</span><div><strong>Credencie o passageiro</strong><small>Quando não for o parlamentar</small></div></li>
+          <li><span>4</span><div><strong>Escolha o procedimento</strong><small>Reserva, emissão, remarcação ou cancelamento</small></div></li>
+        </ol>
+        <p class="source-stamp">Guia de consulta rápida · confirme as regras vigentes</p>
+      </div>
+    </section>
+
+    <section id="mapa" class="section task-map searchable" data-title="Escolha sua tarefa mapa de navegação">
+      <div class="section-heading">
+        <p class="eyebrow">Atalhos</p>
+        <h2>O que você precisa fazer?</h2>
+        <p>Comece pela etapa que corresponde à sua necessidade. Dentro de cada capítulo, siga a leitura de cima para baixo.</p>
+      </div>
+      <div class="manual-method" aria-label="Como usar este manual">
+        <article><span>1</span><div><strong>Entenda</strong><small>Leia o objetivo da tarefa</small></div></article>
+        <article><span>2</span><div><strong>Prepare</strong><small>Confira o que precisa ter em mãos</small></div></article>
+        <article><span>3</span><div><strong>Execute</strong><small>Siga os passos na ordem indicada</small></div></article>
+        <article><span>4</span><div><strong>Confirme</strong><small>Valide o resultado antes de sair</small></div></article>
+      </div>
+      <div class="journey-groups">
+        <section class="journey-group" aria-labelledby="jornada-preparar">
+          <header><span>Etapa 1</span><h3 id="jornada-preparar">Preparar o acesso</h3></header>
+          <div class="journey-links">
+            <a href="#acesso"><strong>Acessar o SIGEPA</strong><small>Login, perfil e senha</small></a>
+            <a href="#creditos"><strong>Preparar créditos</strong><small>Transferir ou devolver saldo</small></a>
+            <a href="#passageiros"><strong>Credenciar passageiro</strong><small>Incluir ou remover viajante</small></a>
+            <a href="#interface"><strong>Entender a tela</strong><small>OS, RA, BA, AS e modos</small></a>
+          </div>
+        </section>
+        <section class="journey-group" aria-labelledby="jornada-comprar">
+          <header><span>Etapa 2</span><h3 id="jornada-comprar">Criar a viagem</h3></header>
+          <div class="journey-links">
+            <a href="#reservar"><strong>Fazer a reserva</strong><small>Buscar voo e criar a OS</small></a>
+            <a href="#emitir"><strong>Emitir o bilhete</strong><small>Transformar a reserva em BA</small></a>
+          </div>
+        </section>
+        <section class="journey-group" aria-labelledby="jornada-alterar">
+          <header><span>Etapa 3</span><h3 id="jornada-alterar">Alterar uma viagem</h3></header>
+          <div class="journey-links">
+            <a href="#remarcar"><strong>Remarcar o voo</strong><small>Alterar data, rota ou horário</small></a>
+            <a href="#cancelar"><strong>Cancelar com segurança</strong><small>Reserva, bilhete ou assento</small></a>
+            <a href="#reembolso"><strong>Solicitar reembolso</strong><small>Fluxo conforme a companhia</small></a>
+          </div>
+        </section>
+        <section class="journey-group" aria-labelledby="jornada-consultar">
+          <header><span>Apoio</span><h3 id="jornada-consultar">Consultar rapidamente</h3></header>
+          <div class="journey-links">
+            <a href="#referencia"><strong>Ver as telas</strong><small>Galeria visual por procedimento</small></a>
+            <a href="#contato"><strong>Encontrar ajuda</strong><small>Contatos e canais de apoio</small></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="acesso" class="section chapter searchable" data-title="Acesso perfis senha login CPF ponto parlamentar gestor assessor SISDELEGAÇÕES">
+      <div class="chapter-index">01</div>
+      <div class="section-heading">
+        <p class="eyebrow">Preparação</p>
+        <h2>Acessar o SIGEPA</h2>
+        <p>Primeiro identifique seu perfil; depois monte o usuário corretamente e conclua o primeiro acesso.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral do acesso">
+        <div><small>Objetivo</small><strong>Entrar no perfil correto</strong></div>
+        <div><small>Tenha em mãos</small><strong>CPF, ponto e acesso ao e-mail</strong></div>
+        <div><small>Confirme no final</small><strong>A tela inicial abriu no perfil desejado</strong></div>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="tag">Parlamentar</span>
+          <h3>Credenciamento automático</h3>
+          <p>O parlamentar é cadastrado automaticamente como viajante e solicitante. Para realizar o login, use o formato <code>CPF_PONTO</code>. A primeira senha é enviada para o e-mail institucional do deputado.</p>
+        </article>
+        <article class="info-card">
+          <span class="tag">Assessor</span>
+          <h3>Perfil de gestor</h3>
+          <p>O credenciamento é feito pelo SISDELEGAÇÕES, limitado a dois assessores por parlamentar. Para orientações, procure o DEAPA.</p>
+        </article>
+      </div>
+      <section class="login-guide" aria-labelledby="formato-login-titulo">
+        <div class="login-guide-head">
+          <div>
+            <p class="eyebrow">Formato do login</p>
+            <h3 id="formato-login-titulo">Como montar o usuário <code>CPF_PONTO</code></h3>
+          </div>
+          <p>Monte o usuário em três partes, sem espaços.</p>
+        </div>
+        <div class="login-formula" aria-label="CPF mais sublinhado mais ponto">
+          <div class="formula-part">
+            <small>1 · CPF</small>
+            <strong>XXXXXXXXXXX</strong>
+            <span>11 números, sem pontos nem traço</span>
+          </div>
+          <span class="formula-operator" aria-hidden="true">+</span>
+          <div class="formula-part formula-separator">
+            <small>2 · Separador</small>
+            <strong>_</strong>
+            <span>um sublinhado</span>
+          </div>
+          <span class="formula-operator" aria-hidden="true">+</span>
+          <div class="formula-part">
+            <small>3 · Ponto</small>
+            <strong>XXX</strong>
+            <span>os três dígitos do ponto</span>
+          </div>
+        </div>
+        <div class="login-result">
+          <span>Resultado</span>
+          <code>XXXXXXXXXXX_XXX</code>
+          <p>Esse é o formato que deve ser digitado no campo de usuário.</p>
+        </div>
+      </section>
+      <div class="procedure">
+        <div class="procedure-head"><span>Primeiro acesso</span><strong>Login e senha</strong></div>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><h3>Abra o SIGEPA</h3><p>Entre em <a href="https://sigepa.camara.leg.br" target="_blank" rel="noreferrer">sigepa.camara.leg.br</a> e localize o campo de usuário.</p></div></li>
+          <li><span class="step-number">2</span><div><h3>Digite o usuário</h3><p>Informe <code>CPF_PONTO</code>. Use somente números no CPF, depois o sublinhado <code>_</code> e os três dígitos do ponto.</p></div></li>
+          <li><span class="step-number">3</span><div><h3>Localize a senha inicial</h3><p>Confira o e-mail institucional ou o e-mail cadastrado no SIGESP. Se não encontrar, verifique a pasta de spam e use <strong>Esqueci minha senha</strong> na tela inicial.</p></div></li>
+          <li><span class="step-number">4</span><div><h3>Crie uma nova senha</h3><p>No primeiro acesso, use no mínimo 8 caracteres, com letras maiúsculas e minúsculas, pelo menos um número e um símbolo aceito pelo sistema.</p></div></li>
+        </ol>
+      </div>
+      <aside class="callout warning"><strong>Atenção ao ponto correto</strong><p>Se você tiver acesso a mais de um perfil, mantenha o mesmo CPF e altere apenas os três dígitos finais para o ponto correspondente. Não inclua a legislatura e não use espaços.</p></aside>
+      <div class="visual-strip" data-pages="13,14,19,20" data-diagram="acesso" data-diagram-title="Guia visual de acesso e perfis"></div>
+    </section>
+
+    <section id="creditos" class="section chapter searchable" data-title="Créditos CEAP CotasNet Gabinete Digital transferência devolução anos anteriores orçamento saldo">
+      <div class="chapter-index">02</div>
+      <div class="section-heading">
+        <p class="eyebrow">Antes de reservar</p>
+        <h2>Preparar os créditos</h2>
+        <p>Escolha o canal conforme a movimentação desejada e confirme o saldo no destino.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral dos créditos">
+        <div><small>Objetivo</small><strong>Transferir ou devolver saldo</strong></div>
+        <div><small>Tenha em mãos</small><strong>Valor, exercício e senha</strong></div>
+        <div><small>Confirme no final</small><strong>Saldo atualizado no destino correto</strong></div>
+      </div>
+      <div class="decision-table" role="region" aria-label="Comparação dos canais de crédito" tabindex="0">
+        <table>
+          <thead><tr><th>Preciso…</th><th>CotasNet</th><th>Gabinete Digital</th></tr></thead>
+          <tbody>
+            <tr><td>Transferir CEAP → SIGEPA</td><td>Sim</td><td>Sim</td></tr>
+            <tr><td>Devolver SIGEPA → CEAP</td><td>Sim</td><td>Sim</td></tr>
+            <tr><td>Devolver saldo de ano anterior</td><td><strong>Sim</strong></td><td>Não</td></tr>
+            <tr><td>Acesso fora do ambiente da Câmara</td><td>—</td><td><strong>Sim</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="procedure split">
+        <div>
+          <div class="procedure-head"><span>CotasNet</span><strong>Transferir para o SIGEPA</strong></div>
+          <ol class="compact-steps">
+            <li>Acesse <strong>SIGEPA › Créditos</strong>.</li>
+            <li>Escolha <strong>Transferência</strong>.</li>
+            <li>Informe o valor disponível, digite a senha e clique em <strong>Transferir para SIGEPA</strong>.</li>
+            <li>O crédito fica disponível on-line para as companhias aéreas do sistema.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="procedure-head"><span>CotasNet</span><strong>Devolver para a CEAP</strong></div>
+          <ol class="compact-steps">
+            <li>Acesse <strong>SIGEPA › Créditos</strong>.</li>
+            <li>Escolha <strong>Devolução</strong>.</li>
+            <li>Informe o valor, digite a senha e clique em <strong>Transferir para CEAP</strong>.</li>
+            <li>Para saldo de ano anterior, selecione primeiro o exercício correspondente.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="procedure">
+        <div class="procedure-head"><span>Gabinete Digital</span><strong>Movimentar crédito fora da Câmara</strong></div>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><h3>Abra Crédito Aéreo</h3><p>No menu do Gabinete Digital, selecione <strong>Crédito Aéreo</strong>.</p></div></li>
+          <li><span class="step-number">2</span><div><h3>Escolha a transação</h3><p>Use <strong>Transferência para SIGEPA</strong> para enviar saldo ou <strong>Devolução para CEAP</strong> para devolvê-lo.</p></div></li>
+          <li><span class="step-number">3</span><div><h3>Informe o valor</h3><p>Digite o valor e confirme em <strong>Transferir Crédito Aéreo</strong> ou <strong>Devolver para CEAP</strong>.</p></div></li>
+        </ol>
+      </div>
+      <aside class="callout"><strong>Ano anterior?</strong><p>Use obrigatoriamente o CotasNet. Essa devolução não está disponível no Gabinete Digital.</p></aside>
+      <div class="visual-strip" data-pages="5,6,7,8,9,10,11,12" data-diagram="creditos" data-diagram-title="Guia visual de movimentação de créditos"></div>
+    </section>
+
+    <section id="passageiros" class="section chapter searchable" data-title="Passageiros credenciar descredenciar ponto assessor CNE servidor secretário parlamentar e-mail institucional CotasNet">
+      <div class="chapter-index">03</div>
+      <div class="section-heading">
+        <p class="eyebrow">Cadastros</p>
+        <h2>Credenciar passageiros</h2>
+        <p>Inclua o viajante antes de criar a reserva ou remova o acesso quando ele não for mais necessário.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral de passageiros">
+        <div><small>Objetivo</small><strong>Incluir ou remover um passageiro</strong></div>
+        <div><small>Tenha em mãos</small><strong>Ponto e e-mail institucional</strong></div>
+        <div><small>Confirme no final</small><strong>Nome atualizado na lista de passageiros</strong></div>
+      </div>
+      <div class="procedure split">
+        <div>
+          <div class="procedure-head"><span>Incluir</span><strong>Credenciar passageiro</strong></div>
+          <ol class="compact-steps">
+            <li>No CotasNet, acesse <strong>SIGEPA › Credenciar Acesso › Passageiro</strong>.</li>
+            <li>Clique em <strong>Credenciar Passageiro</strong>.</li>
+            <li>Digite o ponto do assessor e confirme os dados.</li>
+            <li>Digite a senha e clique em <strong>Credenciar</strong>.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="procedure-head"><span>Remover</span><strong>Descredenciar passageiro</strong></div>
+          <ol class="compact-steps">
+            <li>Abra <strong>Gerenciar Passageiros no SIGEPA</strong> no CotasNet.</li>
+            <li>Localize o nome na lista.</li>
+            <li>Clique em <strong>Descredenciar</strong> ao lado do passageiro.</li>
+          </ol>
+        </div>
+      </div>
+      <aside class="callout warning"><strong>Pré-requisito</strong><p>O passageiro precisa ter e-mail institucional <code>@camara.leg.br</code>. Se não tiver, providencie a conta antes do credenciamento ou contate a DITEC pelo ramal 63636.</p></aside>
+      <div class="visual-strip" data-pages="15,16,17,18" data-diagram="passageiros" data-diagram-title="Guia visual de gestão de passageiros"></div>
+    </section>
+
+    <section id="interface" class="section chapter searchable" data-title="Interface barra ferramentas bandeja buscar aéreo reservas online orçamento busca avançada relatórios abas gadgets tela inicial ordem serviço OS modo online offline">
+      <div class="chapter-index">04</div>
+      <div class="section-heading">
+        <p class="eyebrow">Orientação</p>
+        <h2>Entender a tela do SIGEPA</h2>
+        <p>Aprenda primeiro os registros da viagem e quando usar os modos on-line e off-line.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral da interface">
+        <div><small>Objetivo</small><strong>Localizar registros e ações</strong></div>
+        <div><small>Tenha em mãos</small><strong>Número da OS ou localizador</strong></div>
+        <div><small>Confirme no final</small><strong>Você distingue OS, RA, BA e AS</strong></div>
+      </div>
+      <div class="interface-key" aria-labelledby="icones-sigepa-titulo">
+        <div class="interface-key-head">
+          <div>
+            <p class="eyebrow">Referência visual</p>
+            <h3 id="icones-sigepa-titulo">Ícones para localizar as funções no SIGEPA</h3>
+          </div>
+          <p>Os desenhos reproduzem os símbolos visíveis na barra lateral do sistema.</p>
+        </div>
+        <div class="icon-key-grid">
+          <article><span class="sigepa-icon-tile"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#tray"></use></svg></span><div><strong>Bandeja</strong><small>Itens enviados ao carrinho</small></div></article>
+          <article><span class="sigepa-icon-tile"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#airplane"></use></svg></span><div><strong>Buscar aéreo</strong><small>Pesquisa de passagens</small></div></article>
+          <article><span class="sigepa-icon-tile"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#reservations"></use></svg></span><div><strong>Reservas on-line</strong><small>Busca pelo localizador</small></div></article>
+          <article><span class="sigepa-icon-tile"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#budget"></use></svg></span><div><strong>Orçamento</strong><small>Créditos e débitos</small></div></article>
+          <article><span class="sigepa-icon-tile"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#search"></use></svg></span><div><strong>Busca avançada</strong><small>OS, data ou viajante</small></div></article>
+          <article><span class="sigepa-icon-tile"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#report"></use></svg></span><div><strong>Relatórios</strong><small>Bilhetes e economia</small></div></article>
+        </div>
+      </div>
+      <div class="concept-grid">
+        <article><span>OS</span><h3>Ordem de Serviço</h3><p>É criada automaticamente ao finalizar a reserva. Use seu número para localizar a viagem na Busca Avançada.</p></article>
+        <article><span>RA</span><h3>Reserva</h3><p>Item que reúne passageiro, trechos, localizador, valores e ações da viagem.</p></article>
+        <article><span>BA</span><h3>Bilhete aéreo</h3><p>Item criado após a emissão. Confirme sempre se aparece como <strong>Emitido</strong>.</p></article>
+        <article><span>AS</span><h3>Assento</h3><p>Item associado à reserva. Em cancelamentos da LATAM/GOL, o assento pago exige atenção.</p></article>
+      </div>
+      <div class="procedure split">
+        <div>
+          <div class="procedure-head"><span>Barra de ferramentas</span><strong>Atalhos principais</strong></div>
+          <ul class="feature-list">
+            <li><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#tray"></use></svg>Bandeja</strong><span>Itens enviados ao carrinho</span></li>
+            <li><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#airplane"></use></svg>Buscar aéreo</strong><span>Motor de busca de passagens</span></li>
+            <li><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#reservations"></use></svg>Reservas On-line</strong><span>Busca por localizador</span></li>
+            <li><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#budget"></use></svg>Buscar Orçamento</strong><span>Extrato de créditos e débitos</span></li>
+            <li><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#search"></use></svg>Busca Avançada</strong><span>Busca por OS, reserva, data ou viajante</span></li>
+            <li><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#report"></use></svg>Relatórios</strong><span>Bilhetes, não voados e economia</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="procedure-head"><span>Tela inicial</span><strong>Gadgets</strong></div>
+          <ul class="feature-list">
+            <li><strong>Bilhetes Emitidos</strong><span>Fila de bilhetes emitidos</span></li>
+            <li><strong>Aguardando Aprovação</strong><span>Reservas que aguardam emissão</span></li>
+            <li><strong>Reservas Canceladas</strong><span>Reservas e itens cancelados</span></li>
+            <li><strong>Meus Reembolsos</strong><span>Bilhetes reembolsados</span></li>
+            <li><strong>Aguardando Reembolso</strong><span>Pedidos em processamento</span></li>
+            <li><strong>Erro de Emissão Automática</strong><span>Emissões que precisam de atenção</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mode-comparison">
+        <div><span class="status offline">OFF-LINE</span><h3>Consultar e organizar</h3><p>Mostra dados da reserva, passageiro, destino, tarifas, taxas e valores.</p></div>
+        <div><span class="status online">ON-LINE</span><h3>Sincronizar e agir</h3><p>Comunica o SIGEPA com a companhia. Use para marcar assento, remarcar, cancelar, pedir reembolso e atualizar informações.</p></div>
+      </div>
+      <aside class="callout"><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#online"></use></svg>Colocar a reserva on-line</strong><p>Na OS, clique no botão do aéreo, abra o item RA e selecione o botão de modo on-line.</p></aside>
+      <div class="visual-strip" data-pages="21,22,23,24,25,26,27,37,38,39,40,41,42,43,44,45,46,50,63,64" data-diagram="interface" data-diagram-title="Guia visual da interface"></div>
+    </section>
+
+    <section id="reservar" class="section chapter searchable" data-title="Reservar bilhete buscar aéreo preço horário voo tarifa confirmação pagamento usuário viajante contato finalizar OS">
+      <div class="chapter-index">05</div>
+      <div class="section-heading">
+        <p class="eyebrow">Fluxo principal</p>
+        <h2>Criar uma reserva</h2>
+        <p>Pesquise, compare, escolha os trechos e finalize somente depois de revisar os dados da viagem.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral da reserva">
+        <div><small>Objetivo</small><strong>Criar a Ordem de Serviço da viagem</strong></div>
+        <div><small>Tenha em mãos</small><strong>Saldo, viajante, rota e datas</strong></div>
+        <div><small>Confirme no final</small><strong>Número da OS exibido pelo sistema</strong></div>
+      </div>
+      <div class="choice-cards">
+        <article class="recommended"><span>Mais flexível</span><h3>Preço + horário</h3><p>Permite combinar ida e volta em companhias diferentes. Selecione primeiro a ida; o sistema exibirá a volta.</p></article>
+        <article><span>Combos</span><h3>Preço</h3><p>Retorna combinações de ida e volta da mesma companhia. O primeiro botão exibido é <strong>Reservar</strong>.</p></article>
+      </div>
+      <div class="procedure">
+        <div class="procedure-head"><span>Passo a passo</span><strong>Da busca à Ordem de Serviço</strong></div>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#airplane"></use></svg>Abra Buscar aéreo</h3><p>Preencha origem, destino, datas e demais critérios. Escolha <strong>Preço + horário</strong> ou <strong>Preço</strong> e pesquise.</p></div></li>
+          <li><span class="step-number">2</span><div><h3>Escolha os voos</h3><p>Em Preço + horário, clique em <strong>Selecionar</strong> para cada trecho. Em Preço, clique em <strong>Reservar</strong>. Use <strong>Outras tarifas</strong> se precisar escolher outra classe.</p></div></li>
+          <li><span class="step-number">3</span><div><h3>Confira a viagem</h3><p>Na tela <strong>Confirmação e Pagamento</strong>, revise voos, datas e valores.</p></div></li>
+          <li><span class="step-number">4</span><div><h3>Informe o passageiro</h3><p>No campo <strong>Usuário</strong>, pressione três vezes a barra de espaço e selecione o viajante já credenciado.</p></div></li>
+          <li><span class="step-number">5</span><div><h3>Preencha o contato</h3><p>Na guia <strong>Cliente</strong>, informe o e-mail que receberá avisos e mudanças comunicadas pela companhia aérea.</p></div></li>
+          <li><span class="step-number">6</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#save"></use></svg>Finalize</h3><p>Clique apenas em <strong>Finalizar</strong>. O sistema criará o número da OS.</p></div></li>
+        </ol>
+      </div>
+      <aside class="callout warning"><strong>Evite “Enviar para OS existente”</strong><p>Essa opção não atende ao fluxo adotado neste guia.</p></aside>
+      <div class="visual-strip" data-pages="28,29,30,31,32,33,34,35,36" data-diagram="reservar" data-diagram-title="Guia visual para criar uma reserva"></div>
+    </section>
+
+    <section id="emitir" class="section chapter searchable" data-title="Emitir bilhete automático manual erro emissão milhagem assento pagamento UATP faturado substituição">
+      <div class="chapter-index">06</div>
+      <div class="section-heading">
+        <p class="eyebrow">Após reservar</p>
+        <h2>Emitir o bilhete</h2>
+        <p>Prefira a emissão automática. Antes de emitir, cadastre a milhagem e marque o assento, quando necessário.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral da emissão">
+        <div><small>Objetivo</small><strong>Transformar a reserva em bilhete</strong></div>
+        <div><small>Tenha em mãos</small><strong>OS revisada, milhagem e assento</strong></div>
+        <div><small>Confirme no final</small><strong>BA criado com status Emitido</strong></div>
+      </div>
+      <div class="preflight">
+        <strong>Antes da emissão</strong>
+        <label><input type="checkbox"> Reserva localizada e conferida</label>
+        <label><input type="checkbox"> Número de milhagem inserido no modo on-line</label>
+        <label><input type="checkbox"> Assento marcado, quando desejado</label>
+      </div>
+      <div class="procedure">
+        <div class="procedure-head"><span>Preferencial</span><strong>Emissão automática</strong></div>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><h3>Abra a reserva</h3><p>Na OS, entre na tela de informações e coloque a RA em modo on-line.</p></div></li>
+          <li><span class="step-number">2</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#ticket"></use></svg>Envie para emissão</h3><p>Marque a caixa de seleção, altere o status para <strong>Enviar para Emissão Automática</strong> e clique em <strong>Salvar</strong>.</p></div></li>
+          <li><span class="step-number">3</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#refresh"></use></svg>Aguarde e atualize</h3><p>Use o botão <strong>Atualizar</strong> até o status mudar para <strong>Emissão Concluída</strong>.</p></div></li>
+          <li><span class="step-number">4</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#view"></use></svg>Confirme o bilhete</h3><p>Abra o botão do aéreo da OS e verifique se existe um item <strong>BA</strong> com status <strong>Emitido</strong>.</p></div></li>
+        </ol>
+      </div>
+      <details class="procedure collapsible">
+        <summary><span><small>Alternativa</small><strong>Emissão manual</strong></span><em>Use preferencialmente a automática</em></summary>
+        <div class="details-body">
+          <ol class="compact-steps">
+            <li>Altere o status para <strong>Enviar para Emissão Manual</strong>, confirme <strong>Sim</strong> e clique em <strong>Salvar</strong>.</li>
+            <li>Role até <strong>Localizadores Externos</strong> e clique em <strong>Emitir Reserva</strong>.</li>
+            <li>Na primeira janela <strong>Confirmação e Pagamento</strong>, selecione todos os passageiros, se houver mais de um, e clique em <strong>Próximo</strong>.</li>
+            <li>Escolha a forma: <strong>GOL — UATP</strong>; <strong>AZUL — FATURADO</strong>; <strong>LATAM — FATURADO</strong>. Clique em <strong>Emitir</strong>.</li>
+            <li>Altere manualmente o status da reserva para <strong>Emissão concluída</strong> e salve.</li>
+            <li>Confirme o item BA com status <strong>Emitido</strong>.</li>
+          </ol>
+          <aside class="callout danger"><strong>Nunca use “Substituição” em uma nova reserva</strong><p>Essa forma de pagamento é exclusiva da reemissão manual. Em nova emissão, use FATURADO para LATAM/AZUL e UATP para GOL.</p></aside>
+        </div>
+      </details>
+      <details class="procedure collapsible">
+        <summary><span><small>Solução de problema</small><strong>Erro de emissão automática</strong></span><em>Verifique o BA antes de repetir</em></summary>
+        <div class="details-body two-paths">
+          <div><h3>Se o BA foi criado como Emitido</h3><ol class="compact-steps"><li>Altere o status para <strong>Enviar Emissão Manual</strong>.</li><li>Confirme <strong>Sim</strong> e salve.</li><li>Altere para <strong>Emissão Concluída</strong> e salve novamente.</li></ol></div>
+          <div><h3>Se não existe BA</h3><ol class="compact-steps"><li>Atualize a página.</li><li>Se o erro continuar, altere para <strong>Enviar para Emissão</strong>.</li><li>Confirme <strong>Sim</strong> e salve para o robô tentar novamente.</li></ol></div>
+        </div>
+      </details>
+      <div class="visual-strip" data-pages="47,48,49,51,52,53,54,55,56,57,58,59,60,61,62" data-diagram="emitir" data-diagram-title="Guia visual para emitir o bilhete"></div>
+    </section>
+
+    <section id="remarcar" class="section chapter searchable" data-title="Remarcar reemissão automática manual até 4 horas LATAM GOL AZUL substituição bilhete original">
+      <div class="chapter-index">07</div>
+      <div class="section-heading">
+        <p class="eyebrow">Alteração</p>
+        <h2>Alterar um voo</h2>
+        <p>Selecione somente os trechos que mudam, simule a reemissão e acompanhe o novo status.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral da remarcação">
+        <div><small>Objetivo</small><strong>Alterar data, rota ou horário</strong></div>
+        <div><small>Tenha em mãos</small><strong>Bilhete original e nova opção de voo</strong></div>
+        <div><small>Confirme no final</small><strong>Reemissão concluída e BA atualizado</strong></div>
+      </div>
+      <aside class="callout warning"><strong>Prazo indicado: até 4 horas antes do voo</strong><p>Como tarifas e regras podem mudar, confirme a condição vigente antes de iniciar.</p></aside>
+      <div class="procedure">
+        <div class="procedure-head"><span>Preferencial</span><strong>Remarcação automática</strong></div>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#online"></use></svg>Entre no modo on-line</h3><p>Abra a RA e selecione os trechos que serão alterados. Para mais de um, use <strong>Trocar segmentos selecionados</strong>.</p></div></li>
+          <li><span class="step-number">2</span><div><h3>Pesquise e escolha</h3><p>Informe a nova data ou rota, pesquise, selecione o voo e clique em <strong>Reservar</strong>. Use <strong>Outras tarifas</strong> se necessário.</p></div></li>
+          <li><span class="step-number">3</span><div><h3>Simule a reemissão</h3><p>Para GOL e LATAM, confirme o número do bilhete original em <strong>Simulação de Reemissão</strong> e clique em <strong>Consultar</strong>.</p></div></li>
+          <li><span class="step-number">4</span><div><h3>Confirme</h3><p>Compare a reserva original com a alterada e clique em <strong>Confirmar</strong>.</p></div></li>
+          <li><span class="step-number">5</span><div><h3 class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#refresh"></use></svg>Acompanhe o status</h3><p>O status mudará para <strong>Em Reemissão</strong>. Atualize até aparecer <strong>Reemissão Concluída</strong>.</p></div></li>
+        </ol>
+      </div>
+      <details class="procedure collapsible">
+        <summary><span><small>Em caso de erro</small><strong>Remarcação manual</strong></span><em>Use preferencialmente a automática</em></summary>
+        <div class="details-body">
+          <ol class="compact-steps">
+            <li>No modo on-line, altere o status para <strong>Reemissão Manual</strong> e salve.</li>
+            <li>Em <strong>Localizadores Externos</strong>, clique em <strong>Emitir Reserva</strong>.</li>
+            <li>Na primeira tela, selecione todos os passageiros, se houver mais de um, e clique em <strong>Próximo</strong>.</li>
+            <li><strong>LATAM/GOL:</strong> selecione <strong>Substituição</strong>, confirme o número do bilhete da mesma OS e consulte. Para o restante, use FATURADO (LATAM) ou UATP (GOL).</li>
+            <li><strong>AZUL:</strong> escolha FATURADO e clique em <strong>Emitir</strong>.</li>
+            <li>Confira os dados na RA, altere manualmente o status para <strong>Remarcação concluída</strong> e salve.</li>
+          </ol>
+        </div>
+      </details>
+      <div class="verification-grid">
+        <article><span>AZUL</span><p>Os dados do BA existente são substituídos.</p></article>
+        <article><span>LATAM / GOL</span><p>Um novo BA aparece como <strong>Emitido</strong>; o anterior fica como <strong>Substituído</strong>.</p></article>
+      </div>
+      <div class="visual-strip" data-pages="65,66,67,68,69,70,71,72,73,74,75,76,77,78" data-diagram="remarcar" data-diagram-title="Guia visual para remarcar um voo"></div>
+    </section>
+
+    <section id="cancelar" class="section chapter searchable" data-title="Cancelar reserva bilhete mesmo dia emissão assento pago LATAM GOL AZUL estorno no-show">
+      <div class="chapter-index">08</div>
+      <div class="section-heading">
+        <p class="eyebrow">Atenção à ordem</p>
+        <h2>Cancelar com segurança</h2>
+        <p>Identifique primeiro o que existe na viagem e siga a ordem correta para cada companhia.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral do cancelamento">
+        <div><small>Objetivo</small><strong>Cancelar sem perder etapas necessárias</strong></div>
+        <div><small>Tenha em mãos</small><strong>Companhia, status e assento pago</strong></div>
+        <div><small>Confirme no final</small><strong>Itens cancelados e estorno acompanhado</strong></div>
+      </div>
+      <div class="order-banner">
+        <span>LATAM / GOL</span>
+        <ol><li><strong>1.</strong> Cancelar assento pago</li><li><strong>2.</strong> Cancelar bilhete</li><li><strong>3.</strong> Cancelar reserva</li></ol>
+      </div>
+      <div class="procedure split">
+        <div>
+          <div class="procedure-head"><span>Sem bilhete emitido</span><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#cancel"></use></svg>Cancelar apenas a reserva</strong></div>
+          <ol class="compact-steps"><li>Coloque a RA em modo on-line.</li><li>Clique no botão de cancelamento da reserva.</li><li>Confirme a operação.</li></ol>
+          <p class="fine-print">A garantia indicada é de 72 horas, limitada às 12 horas anteriores ao voo.</p>
+        </div>
+        <div>
+          <div class="procedure-head"><span>Bilhete emitido</span><strong class="label-with-icon"><svg class="sigepa-icon" aria-hidden="true"><use href="assets/icons/sigepa-ui.svg#cancel"></use></svg>Cancelar no mesmo dia</strong></div>
+          <ol class="compact-steps"><li>Coloque a RA em modo on-line.</li><li>Na linha do BA, clique no botão de cancelar.</li><li>Confirme em <strong>OK</strong>.</li><li>Verifique o status <strong>Cancelado</strong>.</li></ol>
+        </div>
+      </div>
+      <div class="company-rules">
+        <article><span>AZUL</span><p>Ao cancelar o bilhete, a reserva é cancelada automaticamente.</p></article>
+        <article><span>LATAM / GOL</span><p>Cancele primeiro o assento pago, depois o BA e, por último, a reserva.</p></article>
+      </div>
+      <aside class="callout danger"><strong>Não cancele primeiro a reserva da LATAM/GOL</strong><p>Se isso acontecer, o bilhete pode deixar de ser cancelável pelo SIGEPA.</p></aside>
+      <div class="procedure">
+        <div class="procedure-head"><span>Estorno no mesmo dia</span><strong>Quando o valor retorna ao orçamento</strong></div>
+        <ul class="feature-list wide">
+          <li><strong>GOL e LATAM</strong><span>Cancelado no mesmo dia da emissão e até 7 dias antes do primeiro trecho de ida: retorno integral conforme a regra indicada.</span></li>
+          <li><strong>AZUL</strong><span>Nas mesmas condições, o retorno integral ocorre após 24 horas; coloque a reserva em modo on-line para atualizar.</span></li>
+        </ul>
+      </div>
+      <div class="visual-strip" data-pages="79,80,81,82,83,84" data-diagram="cancelar" data-diagram-title="Guia visual para cancelar com segurança"></div>
+    </section>
+
+    <section id="reembolso" class="section chapter searchable" data-title="Reembolso LATAM AZUL GOL crédito fornecedor no-show chat e-mail remarcar balcão multa">
+      <div class="chapter-index">09</div>
+      <div class="section-heading">
+        <p class="eyebrow">Depois do cancelamento</p>
+        <h2>Solicitar reembolso</h2>
+        <p>Escolha o canal da companhia e siga o fluxo adequado para bilhete cancelado ou no-show.</p>
+      </div>
+      <div class="chapter-guide" aria-label="Visão geral do reembolso">
+        <div><small>Objetivo</small><strong>Registrar a devolução do valor</strong></div>
+        <div><small>Tenha em mãos</small><strong>OS, bilhete, trecho e passageiro</strong></div>
+        <div><small>Confirme no final</small><strong>Solicitação registrada no canal correto</strong></div>
+      </div>
+      <div class="airline-grid">
+        <article><header><span>LATAM</span><small>Pelo SIGEPA</small></header><ol class="compact-steps"><li>Coloque a RA em modo on-line.</li><li>Selecione o item BA.</li><li>Altere o status de <strong>Emitido</strong> para <strong>Solicitar Reembolso</strong>.</li></ol></article>
+        <article><header><span>AZUL</span><small>Cancelamento + e-mail</small></header><ol class="compact-steps"><li>Cancele o bilhete no SIGEPA.</li><li>Envie e-mail para <a href="mailto:reembolsosigepa@camara.leg.br">reembolsosigepa@camara.leg.br</a>.</li><li>Informe OS, número do bilhete, trecho e passageiro.</li></ol></article>
+        <article><header><span>GOL</span><small>Cancelamento + chat</small></header><ol class="compact-steps"><li>Cancele o bilhete no SIGEPA para registro.</li><li>Solicite a devolução pelo chat da GOL disponível na tela inicial.</li><li>Observe o horário de atendimento do Chat B2B.</li></ol></article>
+      </div>
+      <div class="definition">
+        <span>Conceito-chave</span>
+        <h3>Crédito no fornecedor</h3>
+        <p>É o valor retido no bilhete — normalmente após o no-show — que não retorna automaticamente ao orçamento do deputado. A recuperação depende da companhia.</p>
+      </div>
+      <div class="procedure split">
+        <div>
+          <div class="procedure-head"><span>No-show</span><strong>LATAM / GOL</strong></div>
+          <p>Remarque no balcão da companhia aérea na Câmara ou solicite reembolso pelo fluxo indicado acima.</p>
+        </div>
+        <div>
+          <div class="procedure-head"><span>No-show</span><strong>AZUL</strong></div>
+          <ol class="compact-steps"><li>Aguarde 72 horas.</li><li>Coloque a RA em modo on-line para atualizar.</li><li>Se houver crédito, ele aparecerá como <strong>Crédito no Fornecedor</strong>.</li><li>Use-o em remarcação no balcão ou peça reembolso por e-mail; pode haver multa.</li></ol>
+        </div>
+      </div>
+      <div class="visual-strip" data-pages="85,86,87,88,89,90,91" data-diagram="reembolso" data-diagram-title="Guia visual de reembolso e no-show"></div>
+    </section>
+
+    <section id="referencia" class="section chapter searchable" data-title="Galeria telas imagens sistema referência visual">
+      <div class="chapter-index">10</div>
+      <div class="section-heading">
+        <p class="eyebrow">Consulta visual</p>
+        <h2>Galeria de telas</h2>
+        <p>Use esta seleção de telas para reconhecer as etapas iniciais do sistema. Os resumos visuais complementam os demais procedimentos.</p>
+      </div>
+      <div class="reference-controls">
+        <label for="page-filter">Filtrar telas</label>
+        <input id="page-filter" type="search" placeholder="Ex.: emissão, remarcação, pagamento…">
+        <span id="page-count" aria-live="polite"></span>
+      </div>
+      <div id="page-gallery" class="page-gallery" aria-label="Telas reais do manual"></div>
+      <details class="original-library vector-library">
+        <summary><span>Resumos visuais redesenhados</span><small>Ilustrações vetoriais complementares</small></summary>
+        <div id="diagram-gallery" class="page-gallery vector-gallery" aria-label="Guias visuais vetoriais"></div>
+      </details>
+    </section>
+
+    <section id="contato" class="section chapter contact-section searchable" data-title="Contato COGEP DEAPA dúvidas endereço e-mail telefone ramal">
+      <div class="chapter-index">11</div>
+      <div class="section-heading">
+        <p class="eyebrow">Ajuda</p>
+        <h2>Contatos de apoio</h2>
+        <p>Confirme se os endereços e ramais continuam vigentes antes de utilizá-los.</p>
+      </div>
+      <div class="contact-grid">
+        <article><small>Coordenação</small><strong>COGEP / DEFIN</strong><p>Coordenação de Gestão de Cota Parlamentar</p></article>
+        <article><small>Local</small><strong>Anexo IV · térreo · sala 90</strong><p>Câmara dos Deputados</p></article>
+        <article><small>E-mail</small><strong><a href="mailto:cogep.defin@camara.leg.br">cogep.defin@camara.leg.br</a></strong><p>Dúvidas e sugestões</p></article>
+        <article><small>Telefones</small><strong>3216-3400 · 63424</strong><p>Ramal SIGEPA: 3216-3425 · opção 1</p></article>
+      </div>
+      <div class="visual-strip" data-pages="92"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>SIGEPA na prática</strong><p>Guia pessoal e não oficial. Não representa publicação institucional da Câmara dos Deputados.</p></div>
+    <div><span>Projeto pessoal</span><p>Desenvolvido e organizado por Gabriel Monteiro Ramos.</p></div>
+  </footer>
+
+  <button class="back-to-top" type="button" data-back-to-top>Voltar ao topo</button>
+
+  <dialog id="search-dialog" class="search-dialog">
+    <form method="dialog" class="search-box">
+      <div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="site-search" type="search" placeholder="Busque uma tarefa, termo ou companhia…" autocomplete="off"><button value="close" aria-label="Fechar pesquisa">×</button></div>
+      <div id="search-results" class="search-results"><p>Digite para pesquisar neste guia.</p></div>
+    </form>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog">
+    <form method="dialog"><button aria-label="Fechar imagem">×</button></form>
+    <img src="" alt="">
+    <div class="image-caption"></div>
+    <p class="image-hint">Clique na imagem para alternar a ampliação.</p>
+  </dialog>
+</body>
+</html>
