@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar) + var(--toolbar) + var(--anchor-gap)); }
+html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: var(--paper); font-size: calc(1rem * var(--manual-scale)); line-height: 1.62; overflow-wrap: break-word; }
 img, svg { max-width: 100%; }
 a { color: var(--teal-dark); text-decoration-thickness: .09em; text-underline-offset: .16em; }
