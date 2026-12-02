@@ -196,7 +196,7 @@ const updateActiveNav = () => {
   if (current) setActiveNav(current.id);
 };
 
-const navigateToHash = (hash, updateHistory = true) => {
+const navigateToHash = (hash, updateHistory = true, immediate = false) => {
   if (!hash || hash === '#') return;
   const target = document.querySelector(hash);
   if (!target) return;
@@ -205,7 +205,14 @@ const navigateToHash = (hash, updateHistory = true) => {
   if (search?.open) search.close();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(() => {
-    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    if (immediate) {
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
+    } else {
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
     setActiveNav(target.id);
     if (updateHistory && window.location.hash !== hash) history.pushState(null, '', hash);
   });
@@ -218,7 +225,7 @@ document.addEventListener('click', event => {
   if (!hash || hash === '#') return;
   if (!document.querySelector(hash)) return;
   event.preventDefault();
-  navigateToHash(hash);
+  navigateToHash(hash, true, Boolean(link.closest('.sidebar')));
 });
 
 let navUpdateQueued = false;
