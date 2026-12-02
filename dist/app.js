@@ -127,18 +127,23 @@ async function initializeVisuals() {
         files.forEach((filename, index) => strip.appendChild(makeVisualCard(page, filename, index, files.length)));
       });
       if (strip.childElementCount) {
+        const visualCount = strip.childElementCount;
         const details = document.createElement('details');
         details.className = 'visual-details';
         details.open = true;
         const summary = document.createElement('summary');
-        summary.innerHTML = `<span>Telas do procedimento</span><small>${strip.childElementCount} ${strip.childElementCount === 1 ? 'tela disponível' : 'telas disponíveis'}</small>`;
-        const controls = document.createElement('div');
-        controls.className = 'visual-carousel-controls';
-        controls.innerHTML = `<span>Use os botões ou deslize para comparar as telas.</span><div><button type="button" class="visual-previous" aria-label="Ver tela anterior">Anterior</button><button type="button" class="visual-next" aria-label="Ver próxima tela">Próxima</button></div>`;
-        controls.querySelector('.visual-previous').addEventListener('click', () => strip.scrollBy({ left: -strip.clientWidth * .88, behavior: 'smooth' }));
-        controls.querySelector('.visual-next').addEventListener('click', () => strip.scrollBy({ left: strip.clientWidth * .88, behavior: 'smooth' }));
+        summary.innerHTML = `<span>Telas do procedimento</span><small>${visualCount} ${visualCount === 1 ? 'tela disponível' : 'telas disponíveis'}</small>`;
         strip.replaceWith(...(feature ? [details, feature] : [details]));
-        details.append(summary, controls, strip);
+        details.append(summary);
+        if (visualCount > 1) {
+          const controls = document.createElement('div');
+          controls.className = 'visual-carousel-controls';
+          controls.innerHTML = `<span>Use os botões ou deslize para comparar as telas.</span><div><button type="button" class="visual-previous" aria-label="Ver tela anterior">Anterior</button><button type="button" class="visual-next" aria-label="Ver próxima tela">Próxima</button></div>`;
+          controls.querySelector('.visual-previous').addEventListener('click', () => strip.scrollBy({ left: -strip.clientWidth * .88, behavior: 'smooth' }));
+          controls.querySelector('.visual-next').addEventListener('click', () => strip.scrollBy({ left: strip.clientWidth * .88, behavior: 'smooth' }));
+          details.append(controls);
+        }
+        details.append(strip);
       } else if (feature) {
         strip.replaceWith(feature);
       }
@@ -157,7 +162,7 @@ const sidebar = document.querySelector('.sidebar');
 const menuButton = document.querySelector('.menu-button');
 const menuScrim = document.querySelector('[data-menu-scrim]');
 const setMenuOpen = open => {
-  const mobile = window.matchMedia('(max-width: 820px)').matches;
+  const mobile = window.matchMedia('(max-width: 1024px)').matches;
   const nextOpen = mobile && open;
   sidebar.classList.toggle('open', nextOpen);
   sidebar.inert = mobile && !nextOpen;
@@ -169,7 +174,6 @@ const setMenuOpen = open => {
 setMenuOpen(false);
 menuButton.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('open')));
 menuScrim.addEventListener('click', () => setMenuOpen(false));
-sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
 window.addEventListener('resize', () => setMenuOpen(false));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && sidebar.classList.contains('open')) setMenuOpen(false);
@@ -177,17 +181,57 @@ document.addEventListener('keydown', event => {
 
 const navLinks = [...sidebar.querySelectorAll('nav a')];
 const observed = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-const observer = new IntersectionObserver(entries => {
-  const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-  if (!visible) return;
+const setActiveNav = sectionId => {
   navLinks.forEach(link => {
-    const active = link.getAttribute('href') === `#${visible.target.id}`;
+    const active = link.getAttribute('href') === `#${sectionId}`;
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
-}, { rootMargin: '-20% 0px -65% 0px', threshold: [0, .1, .4] });
-observed.forEach(section => observer.observe(section));
+};
+
+const updateActiveNav = () => {
+  const marker = Math.min(220, window.innerHeight * .28);
+  const current = observed.reduce((selected, section) => section.getBoundingClientRect().top <= marker ? section : selected, observed[0]);
+  if (current) setActiveNav(current.id);
+};
+
+const navigateToHash = (hash, updateHistory = true) => {
+  if (!hash || hash === '#') return;
+  const target = document.querySelector(hash);
+  if (!target) return;
+  setMenuOpen(false);
+  const search = document.querySelector('#search-dialog');
+  if (search?.open) search.close();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    setActiveNav(target.id);
+    if (updateHistory && window.location.hash !== hash) history.pushState(null, '', hash);
+  });
+};
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const hash = link.getAttribute('href');
+  if (!hash || hash === '#') return;
+  if (!document.querySelector(hash)) return;
+  event.preventDefault();
+  navigateToHash(hash);
+});
+
+let navUpdateQueued = false;
+window.addEventListener('scroll', () => {
+  if (navUpdateQueued) return;
+  navUpdateQueued = true;
+  requestAnimationFrame(() => {
+    updateActiveNav();
+    navUpdateQueued = false;
+  });
+}, { passive: true });
+window.addEventListener('popstate', () => navigateToHash(window.location.hash, false));
+updateActiveNav();
 
 const searchDialog = document.querySelector('#search-dialog');
 const searchInput = document.querySelector('#site-search');
